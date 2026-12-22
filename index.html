@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Биполярка</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#494949">
+<style>
+:root{color-scheme:dark;--t:#f4f4f4;--m:#d0d0d0;--g:#5a5a5a;--l:#666;--a:#9db4ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--t);background:#494949;font:15px/1.45 system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:600px;margin:auto}h1{font-size:22px;margin:4px 0}h2{font-size:15px;margin:0 0 10px}
+section{border-top:1px solid var(--l);padding:18px 0}
+button,input,.file{font:inherit;color:inherit;background:var(--g);border:0;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+button.on{background:var(--a);color:#121318}
+button.c{background:var(--c);background:color-mix(in srgb,var(--c) 55%,#494949);color:#fff}button.c.on{background:var(--c);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 3px #fff}
+.tag{display:inline-block;border-radius:6px;padding:1px 6px;margin:2px 4px 0 0;font-size:13px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row.eq{gap:3px}.row.eq button{flex:1;min-width:0;padding:6px 0}
+p{margin:12px 0 6px;color:var(--m)}#save{width:100%;margin-top:16px;background:var(--a);color:#494949;font-weight:600}
+input{max-width:100%}.num{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.num input{width:72px}
+svg{width:100%;height:auto;display:block}text{fill:var(--m);font-size:11px}
+.item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--l)}small{color:var(--m)}
+@media print{:root{--t:#000;--m:#444;--l:#ccc;--g:#fff}body{background:#fff;padding:0}.np{display:none}section{break-inside:avoid}}
+</style></head><body><main>
+<h1>Биполярка</h1>
+<section class="np"><h2>Как вы сейчас?</h2>
+<div class="row eq" id="mood"></div><small id="moodName">−5 тяжёлый спад, 0 ровно, +5 мания</small>
+<p>Эмоции (по желанию)</p><div class="row" id="emo"></div><p id="help" role="status" hidden>Если эти мысли сейчас сильные или есть план, не оставайтесь одни: <a href="tel:112" style="color:var(--a)">112</a> или <a href="tel:88003334434" style="color:var(--a)">8 800 333-44-34</a> (телефон доверия, Россия).</p>
+<p>Сон за ночь, часов</p><input id="sleep" type="number" min="0" max="24" step="0.5" inputmode="decimal">
+<p>Энергия (1–5)</p><div class="row eq" id="energy"></div>
+<p>Раздражительность (0–3)</p><div class="row eq" id="irr"></div>
+<p>Лекарства</p><div class="row eq" id="med"></div>
+<p>Привычки (отметьте, что было)</p><div class="row" id="hab"></div>
+<p>Когда</p><input id="when" type="datetime-local">
+<button id="save">Сохранить запись</button><small id="msg" role="status"></small></section>
+<div class="row eq np" id="range" style="margin-bottom:12px"></div>
+<div id="charts"></div>
+<section class="np"><h2>Записи за период</h2><div id="list"></div></section>
+<section class="np"><h2>Отчёт и копия данных</h2><div class="row">
+<button id="pdf">Сохранить PDF</button><button id="exp">Скачать копию</button>
+<label class="file">Загрузить копию<input id="imp" type="file" accept=".json" hidden></label></div>
+<p>Данные хранятся только на этом устройстве. Скачивайте копию хотя бы раз в неделю.</p></section>
+</main><script src="app.js"></script></body></html>
